@@ -93,7 +93,7 @@ final class AppModel {
             let result = await Task.detached { () -> Result<Void, Error> in
                 Result {
                     try MouseService.apply(configuration) { value in
-                        Task { @MainActor [weak self] in self?.applyProgress = value }
+                        Task { @MainActor in self.applyProgress = value }
                     }
                 }
             }.value

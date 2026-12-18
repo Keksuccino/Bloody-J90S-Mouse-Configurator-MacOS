@@ -9,7 +9,7 @@ struct MouseDiagram: View {
     var lighting: LightingEffect?
     var brightness: UInt8 = 3
 
-    static let size = CGSize(width: 240, height: 340)
+    nonisolated static let size = CGSize(width: 240, height: 340)
 
     var body: some View {
         ZStack {
@@ -84,11 +84,11 @@ struct MouseDiagram: View {
     }
 
     /// The fire buttons sit at the outer front corners of the top, cut out of the main buttons.
-    static let fireRight = CGRect(x: 181, y: 50, width: 14, height: 40)
-    static let fireLeft = mirrored(fireRight)
+    nonisolated static let fireRight = CGRect(x: 181, y: 50, width: 14, height: 40)
+    nonisolated static let fireLeft = mirrored(fireRight)
 
     /// The same rectangle on the other half of the drawing.
-    static func mirrored(_ rect: CGRect) -> CGRect {
+    nonisolated static func mirrored(_ rect: CGRect) -> CGRect {
         CGRect(x: size.width - rect.maxX, y: rect.minY, width: rect.width, height: rect.height)
     }
 

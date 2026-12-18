@@ -33,7 +33,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Mouse Configurator
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         INFOPLIST_KEY_NSHumanReadableCopyright: ""
-        ENABLE_HARDENED_RUNTIME: NO
+        # Required for notarization.
+        ENABLE_HARDENED_RUNTIME: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         SWIFT_EMIT_LOC_STRINGS: YES
       configs:
@@ -41,3 +42,6 @@ targets:
         # the screenshot harness uses with the Release app.
         Debug:
           PRODUCT_BUNDLE_IDENTIFIER: local.mouseconfigurator.app.debug
+        # Notarization rejects the debugging entitlement (get-task-allow) that Xcode adds by default.
+        Release:
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO

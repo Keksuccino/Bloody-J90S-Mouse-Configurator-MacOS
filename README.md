@@ -18,8 +18,7 @@ A small Mac app to set up the **A4Tech Bloody J90S** gaming mouse – buttons, D
 ## Install
 
 1. Download the zip from [Releases](https://github.com/Keksuccino/Bloody-J90S-Mouse-Configurator-MacOS/releases/latest), unzip it and move **Mouse Configurator** to your Applications folder.
-2. The app isn't notarized by Apple. If macOS blocks it on first launch, open **System Settings → Privacy & Security** and click **Open Anyway**.
-3. Connect the mouse with its USB cable and allow **Input Monitoring** when the app asks. macOS needs this before the app can talk to the mouse.
+2. Connect the mouse with its USB cable and allow **Input Monitoring** when the app asks. macOS needs this before the app can talk to the mouse.
 
 Requires macOS 15 or later.
 

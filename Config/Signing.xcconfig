@@ -2,7 +2,9 @@
 // with every build, so the permission has to be granted again after each build. For a stable signature, create
 // Config/Signing.local.xcconfig (ignored by git) with your own identity, for example:
 //   CODE_SIGN_IDENTITY = Apple Development
+//   CODE_SIGN_IDENTITY[config=Release] = Developer ID Application
 //   DEVELOPMENT_TEAM = ABCDE12345
+// Releases for download are signed with Developer ID and notarized.
 CODE_SIGN_STYLE = Manual
 CODE_SIGN_IDENTITY = -
 DEVELOPMENT_TEAM =

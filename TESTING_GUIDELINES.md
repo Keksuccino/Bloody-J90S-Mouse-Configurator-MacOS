@@ -12,6 +12,9 @@ Everything the build writes stays in `build/` inside the project. Set `DEVELOPER
 Signing is set in `Config/Signing.xcconfig`: without a `Config/Signing.local.xcconfig` the app is ad-hoc signed, and
 Input Monitoring must be granted again after every build.
 
+`Tools/release.sh` builds the download for a GitHub release: signed with Developer ID, notarized and stapled
+(`build/dist/Mouse-Configurator-<version>.zip`). It needs the team's Apple Developer account signed in to Xcode.
+
 ## Unit tests (MouseKit)
 
 ```bash
