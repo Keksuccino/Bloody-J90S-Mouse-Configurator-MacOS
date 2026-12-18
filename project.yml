@@ -1,0 +1,43 @@
+name: MouseConfigurator
+options:
+  bundleIdPrefix: local.mouseconfigurator
+  deploymentTarget:
+    macOS: "15.0"
+  developmentLanguage: en
+packages:
+  MouseKit:
+    path: .
+targets:
+  MouseConfigurator:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Resources
+    dependencies:
+      - package: MouseKit
+        product: MouseKit
+    # Signing lives in Config/Signing.xcconfig (see there).
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    settings:
+      base:
+        PRODUCT_NAME: Mouse Configurator
+        PRODUCT_BUNDLE_IDENTIFIER: local.mouseconfigurator.app
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Mouse Configurator
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSHumanReadableCopyright: ""
+        ENABLE_HARDENED_RUNTIME: NO
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+      configs:
+        # Its own bundle ID keeps macOS (LaunchServices, privacy settings) from mixing up the Debug build that
+        # the screenshot harness uses with the Release app.
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: local.mouseconfigurator.app.debug
